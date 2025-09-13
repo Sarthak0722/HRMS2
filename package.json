@@ -1,0 +1,60 @@
+{
+  "name": "hrms-monorepo",
+  "version": "1.0.0",
+  "description": "HRMS Microservices Monorepo",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "frontend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:services\" \"npm run dev:frontend\"",
+    "dev:services": "concurrently \"cd services/auth-service && npm run dev\" \"cd services/hr-service && npm run dev\" \"cd services/employee-service && npm run dev\" \"cd services/rag-service && npm run dev\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm run build:shared && npm run build:services && npm run build:frontend",
+    "build:shared": "cd shared && npm run build",
+    "build:services": "cd services/auth-service && npm run build && cd ../hr-service && npm run build && cd ../employee-service && npm run build && cd ../rag-service && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "lint": "npm run lint:shared && npm run lint:services && npm run lint:frontend",
+    "lint:shared": "cd shared && npm run lint",
+    "lint:services": "cd services/auth-service && npm run lint && cd ../hr-service && npm run lint && cd ../employee-service && npm run lint && cd ../rag-service && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "type-check": "npm run type-check:shared && npm run type-check:services && npm run type-check:frontend",
+    "type-check:shared": "cd shared && npm run type-check",
+    "type-check:services": "cd services/auth-service && npm run type-check && cd ../hr-service && npm run type-check && cd ../employee-service && npm run type-check && cd ../rag-service && npm run type-check",
+    "type-check:frontend": "cd frontend && npm run type-check",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.54.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "packageManager": "npm@9.0.0",
+  "dependencies": {
+    "@prisma/client": "^6.16.1",
+    "@types/morgan": "^1.9.10",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "@types/swagger-ui-express": "^4.1.8",
+    "morgan": "^1.10.1",
+    "prisma": "^6.16.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.17.0"
+  }
+}
